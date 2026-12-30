@@ -1,0 +1,130 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #101110;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+a {
+    color: white;
+    text-decoration: none;
+}
+
+.header, footer {
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #c7f36b;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+.hero {
+    padding: 70px 7%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+}
+
+h1 {
+    font-size: 55px;
+    margin: 20px 0;
+}
+
+p {
+    color: #aaa;
+    margin: 12px 0;
+}
+
+h1 span, h2 span {
+    color: #c7f36b;
+}
+
+.buttons, .stats {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.btn-primary, .btn-secondary, .header-btn {
+    padding: 12px;
+    background: #c7f36b;
+    color: black;
+}
+
+.hero-art, .mockup, .game-window {
+    padding: 25px;
+    background: #191c19;
+}
+
+.game-screen {
+    height: 200px;
+    background: #40552b;
+    display: grid;
+    place-items: center;
+}
+
+.circle {
+    width: 100px;
+    height: 100px;
+    border: 2px solid #c7f36b;
+    border-radius: 50%;
+}
+
+.benefits, .tab-list, .roadmap-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 30px 7%;
+}
+
+.features, .roadmap, .about {
+    padding: 60px 7%;
+}
+
+.feature-tabs input {
+    position: absolute;
+    opacity: 0;
+}
+
+.tab-list label {
+    padding: 15px;
+    cursor: pointer;
+}
+
+.panel {
+    display: none;
+    padding: 30px;
+    background: #191c19;
+}
+
+#tab1:checked ~ .panel1,
+#tab2:checked ~ .panel2,
+#tab3:checked ~ .panel3,
+#tab4:checked ~ .panel4 {
+    display: grid;
+}
+
+.number, .score, .stars {
+    color: #c7f36b;
+}
+
+.about {
+    display: flex;
+    gap: 40px;
+}
