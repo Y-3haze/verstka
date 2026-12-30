@@ -1,0 +1,106 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #d0d0d0;
+}
+
+.scene {
+  flex-shrink: 0;
+  width: 892px;
+  height: 621px;
+  perspective: 2200px;
+  perspective-origin: 50% 50%;
+}
+
+.chart {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(-25deg);
+}
+
+.bar {
+  position: absolute;
+  top: 74px;
+  width: 96px;
+  height: 460px;
+  transform-style: preserve-3d;
+  transform: rotateY(45deg);
+}
+
+.yellow { left: 105px; --light: #efd35f; --dark: #e6ca55; --line: #c4a631; --text: #74652a; }
+.pink   { left: 300px; --light: #ec52ae; --dark: #e34fa6; --line: #b52c7d; --text: #6f1f4e; }
+.blue   { left: 495px; --light: #8dd8f2; --dark: #84cfe9; --line: #45b4dc; --text: #2f86a8; }
+.green  { left: 690px; --light: #9ed755; --dark: #95cd4c; --line: #6b9e2b; --text: #3f5a1c; }
+
+.face {
+  position: absolute;
+  left: 0;
+  width: 96px;
+}
+
+.left,
+.right {
+  top: 0;
+  height: 460px;
+}
+
+.left {
+  background: #ebebeb;
+  transform: rotateY(-90deg) translateZ(48px);
+}
+
+.right {
+  background: #d8d8d8;
+  transform: translateZ(48px);
+}
+
+.top {
+  top: -48px;
+  height: 96px;
+  background: #f5f5f5;
+  transform: rotateX(90deg);
+}
+
+.shadow {
+  position: absolute;
+  top: 382px;
+  left: -30px;
+  width: 156px;
+  height: 156px;
+  background: rgba(0, 0, 0, 0.18);
+  filter: blur(16px);
+  transform: rotateX(90deg);
+}
+
+.fill {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: var(--value);
+  padding-top: 38px;
+  overflow: hidden;
+  text-align: center;
+  font-size: 30px;
+  font-weight: bold;
+  color: var(--text);
+  border-top: 5px dotted var(--line);
+  animation: grow 2s ease-out;
+}
+
+.left .fill  { background: var(--light); }
+.right .fill { background: var(--dark); }
+
+@keyframes grow {
+  from { height: 0; padding-top: 0; border-top-width: 0; }
+}

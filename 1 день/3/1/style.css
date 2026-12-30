@@ -1,0 +1,106 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #e8edf2;
+}
+
+.traffic-light {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  background: #22262b;
+  border-radius: 32px;
+}
+
+/* Приглушённый сигнал. --on: цвет горящего сигнала */
+.signal {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: var(--off);
+}
+
+.red    { --on: #ff3b30; --off: #451b19; }
+.yellow { --on: #ffcc00; --off: #453b12; }
+.green  { --on: #34c759; --off: #163c21; }
+
+/* Число обратного отсчёта рядом с сигналом */
+.signal::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 50px);
+  transform: translateY(-50%);
+  font-size: 80px;
+  font-weight: bold;
+  color: #22262b;
+}
+
+.green  { animation: green-light  13s step-end infinite; }
+.yellow { animation: yellow-light 13s step-end infinite; }
+.red    { animation: red-light    13s step-end infinite; }
+
+.green::after  { animation: green-count  13s step-end infinite; }
+.yellow::after { animation: yellow-count 13s step-end infinite; }
+.red::after    { animation: red-count    13s step-end infinite; }
+
+/*Зелёный: 0–5*/
+@keyframes green-light {
+  0%       { background: var(--on); box-shadow: 0 0 40px var(--on); }
+  38.4615% { background: var(--off); box-shadow: none; }
+  100%     { background: var(--off); box-shadow: none; }
+}
+
+@keyframes green-count {
+  0%       { content: "5"; }
+  7.6923%  { content: "4"; }
+  15.3846% { content: "3"; }
+  23.0769% { content: "2"; }
+  30.7692% { content: "1"; }
+  38.4615% { content: ""; }
+  100%     { content: ""; }
+}
+
+/*Жёлтый: 5–8*/
+@keyframes yellow-light {
+  0%       { background: var(--off); box-shadow: none; }
+  38.4615% { background: var(--on); box-shadow: 0 0 40px var(--on); }
+  61.5385% { background: var(--off); box-shadow: none; }
+  100%     { background: var(--off); box-shadow: none; }
+}
+
+@keyframes yellow-count {
+  0%       { content: ""; }
+  38.4615% { content: "3"; }
+  46.1538% { content: "2"; }
+  53.8462% { content: "1"; }
+  61.5385% { content: ""; }
+  100%     { content: ""; }
+}
+
+/*Красный: 8–13*/
+@keyframes red-light {
+  0%       { background: var(--off); box-shadow: none; }
+  61.5385% { background: var(--on); box-shadow: 0 0 40px var(--on); }
+  100%     { background: var(--on); box-shadow: 0 0 40px var(--on); }
+}
+
+@keyframes red-count {
+  0%       { content: ""; }
+  61.5385% { content: "5"; }
+  69.2308% { content: "4"; }
+  76.9231% { content: "3"; }
+  84.6154% { content: "2"; }
+  92.3077% { content: "1"; }
+  100%     { content: "1"; }
+}
